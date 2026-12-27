@@ -13,6 +13,7 @@ function Shell({ Component, pageProps }) {
   const [session, setSession] = useState(undefined);
   const [profile, setProfile] = useState(null);
   const [unread, setUnread] = useState(0);
+  const [unreadMessages, setUnreadMessages] = useState(0);
   const userId = session?.user?.id;
 
   useEffect(() => {
@@ -32,12 +33,15 @@ function Shell({ Component, pageProps }) {
     const { count } = await supabase.from('notifications').select('id', { count: 'exact', head: true })
       .eq('user_id', userId).eq('read', false);
     setUnread(count || 0);
+    const messages = await supabase.from('messages').select('id', { count: 'exact', head: true })
+    .eq('recipient', userId).eq('read', false);
+    setUnreadMessages(messages.count || 0);
   }, [userId]);
 
   useEffect(() => { refreshProfile(); }, [refreshProfile]);
   useEffect(() => {
     refreshUnread();
-    const timer = setInterval(refreshUnread, 30000);
+    const timer = setInterval(refreshUnread, 10000);
     return () => clearInterval(timer);
   }, [refreshUnread, router.asPath]);
 
@@ -45,7 +49,7 @@ function Shell({ Component, pageProps }) {
   if (session === undefined) return <Spinner />;
   if (!session) return <Login />;
   return (
-    <AppContext.Provider value={{ userId, profile, refreshProfile, unread, refreshUnread }}>
+    <AppContext.Provider value={{ userId, profile, refreshProfile, unread, unreadMessages, refreshUnread }}>
       <Layout>
         {/* the key resets page state when moving between profiles or posts */}
         <Component key={router.query.id || router.pathname} {...pageProps} />

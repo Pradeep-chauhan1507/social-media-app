@@ -62,6 +62,7 @@ export function PeopleList({ people, friends, empty }) {
         <div key={p.id} className="flex items-center gap-3 border-b border-gray-100 py-3 last:border-0">
           <Link href={`/profile/${p.id}`}><Avatar profile={p} /></Link>
           <Link href={`/profile/${p.id}`} className="min-w-0 grow truncate font-bold hover:underline">{p.name}</Link>
+          {friends.find(p.id)?.status === 'accepted' && <Link href={`/messages/${p.id}`} className="btn">Message</Link>}
           <FriendButton otherId={p.id} friends={friends} />
         </div>
       ))}

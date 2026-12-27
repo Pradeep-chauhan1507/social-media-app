@@ -7,15 +7,17 @@ import { supabase } from '../lib/supabase';
 
 export default function Navigation() {
   const { asPath } = useRouter();
-  const { userId, unread } = useApp();
+  // const { userId, unread } = useApp();
+  const { userId, unread, unreadMessages } = useApp();
   const items = [
     { href: '/', label: 'Home', icon: 'home', active: asPath === '/' },
     { href: `/profile/${userId}`, label: 'My profile', icon: 'user', active: asPath.startsWith(`/profile/${userId}`) },
     { href: '/friends', label: 'Friends', icon: 'users', active: asPath === '/friends' },
+    { href: '/messages', label: 'Messages', icon: 'comment', active: asPath.startsWith('/messages'), badge: unreadMessages },
     { href: '/saved', label: 'Saved posts', icon: 'bookmark', active: asPath === '/saved' },
     { href: '/notifications', label: 'Notifications', icon: 'bell', active: asPath === '/notifications', badge: unread },
   ];
-  const item = 'relative flex items-center gap-3 rounded-md px-3 py-2';
+  const item = 'relative flex items-center gap-3 rounded-md px-2 py-2 sm:px-3';
   return (
     <Card noPadding className="!mb-0 md:!mb-5">
       <nav className="flex justify-around p-2 md:block md:space-y-1 md:p-4">

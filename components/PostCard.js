@@ -4,6 +4,7 @@ import Avatar from './Avatar';
 import Card from './Card';
 import ErrorNote from './ErrorNote';
 import Icon from './Icon';
+import SendToFriend from './SendToFriend';
 import Spinner from './Spinner';
 import { useApp } from '../lib/app';
 import { supabase } from '../lib/supabase';
@@ -41,6 +42,7 @@ export default function PostCard({ post, onChange }) {
   const [text, setText] = useState('');
   const [image, setImage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const menuRef = useRef(null);
@@ -241,6 +243,7 @@ export default function PostCard({ post, onChange }) {
             {menu === 'share' && (
               <div className="absolute left-0 z-20 w-52 rounded-md border border-gray-100 bg-white p-2 shadow-lg">
                 <button className="menu-item" onClick={repost}>Share to your feed</button>
+                <button className="menu-item" onClick={() => { setMenu(''); setSending(true); }}>Send to a friend</button>
                 <button className="menu-item" onClick={shareLink}>Share or copy link</button>
               </div>
             )}
@@ -248,6 +251,7 @@ export default function PostCard({ post, onChange }) {
         </div>
         {notice && <p role="status" className="mt-2 text-sm text-green-700">{notice}</p>}
         <ErrorNote>{error}</ErrorNote>
+        {sending && <SendToFriend postId={post.is_share && post.shared_post_id ? post.shared_post_id : id} onClose={() => setSending(false)} />}
 
         <form onSubmit={comment} className="mt-3 flex items-center gap-2">
           <Avatar profile={me} size="sm" />

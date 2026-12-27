@@ -140,7 +140,12 @@ function Profile({ profileId, tab }) {
               {busy === 'avatar' && <div className="absolute inset-0 flex items-center rounded-full bg-white/70"><Spinner /></div>}
             </div>
             <div className="flex flex-wrap justify-end gap-2 pb-2">
-              {mine ? !form && <button className="btn" onClick={edit}>Edit profile</button> : <FriendButton otherId={profileId} friends={friends} />}
+              {mine ? !form && <button className="btn" onClick={edit}>Edit profile</button> : (
+                <>
+                  {friends.find(profileId)?.status === 'accepted' && <Link href={`/messages/${profileId}`} className="btn">Message</Link>}
+                  <FriendButton otherId={profileId} friends={friends} />
+                </>
+              )}
             </div>
           </div>
           {form ? (
