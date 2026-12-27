@@ -41,6 +41,7 @@ function Shell({ Component, pageProps }) {
     return () => clearInterval(timer);
   }, [refreshUnread, router.asPath]);
 
+  if (router.pathname === '/privacy') return <Component {...pageProps} />;
   if (session === undefined) return <Spinner />;
   if (!session) return <Login />;
   return (
